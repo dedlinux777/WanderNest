@@ -1,0 +1,42 @@
+<% layout('layouts/boilerplate') %>
+
+
+  <body>
+
+    <div class="listings-grid">
+
+      <!-- HEADER -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">All Listings</h2>
+        <a href="/listings/new" class="btn btn-add">
+          <i class="fa-solid fa-plus me-2"></i>Add Listing
+        </a>
+      </div>
+
+      <!-- GRID -->
+      <div class="listings-grid">
+        <% listings.forEach(listing=> { %>
+          <a href="/listings/<%= listing._id %>" class="listing-card">
+
+            <div class="image-wrapper">
+              <img src="<%= listing.image %>" alt="Listing image">
+            </div>
+
+            <div class="listing-title">
+              <%= listing.title %>
+            </div>
+
+            <div class="listing-location">
+              <%= listing.location %>, <%= listing.country %>
+            </div>
+
+            <div class="listing-price">
+              <span>₹ <%= listing.price.toLocaleString("en-IN") %></span> night
+            </div>
+
+          </a>
+          <% }) %>
+      </div>
+
+    </div>
+  </body>

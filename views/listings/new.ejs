@@ -1,0 +1,82 @@
+<% layout('layouts/boilerplate') %>
+
+    <body>
+
+        <div class="form-container">
+            <h2 class="mb-4 text-center">Create a New Listing</h2>
+            <form action="/listings" method="POST" novalidate class="needs-validation">
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" name="listing[title]" id="title"
+                        placeholder="Catchy title (e.g. Beachside Villa)" class="form-control" required>
+                    <div class="invalid-feedback">A great title is required.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" id="description" rows="3" class="form-control"
+                        placeholder="Tell travelers about your place..."></textarea>
+                </div>
+
+                <!-- Image Link -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image URL</label>
+                    <input type="text" name="listing[image]" id="image" placeholder="images.unsplash.com..."
+                        class="form-control">
+                </div>
+
+                <!-- Price & Country Row (Grid prevents overlapping) -->
+                <div class="row g-3">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price (₹)</label>
+                        <input type="number" name="listing[price]" id="price" placeholder="1200" class="form-control"
+                            required>
+                        <div class="invalid-feedback">Price is required.</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="listing[country]" id="country" placeholder="India" class="form-control"
+                            required>
+                        <div class="invalid-feedback">Please enter the country.</div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="listing[location]" id="location" placeholder="City, State"
+                        class="form-control" required>
+                    <div class="invalid-feedback">Location helps guests find you.</div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">Create Listing</button>
+
+                <div class="text-center mt-3">
+                    <a href="/listings" class="text-muted text-decoration-none small">Cancel and go back</a>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            // Modern Bootstrap 5 Validation
+            (() => {
+                'use strict'
+                const forms = document.querySelectorAll('.needs-validation')
+                Array.from(forms).forEach(form => {
+                    form.addEventListener('submit', event => {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+            })()
+        </script>
+
+        <!-- Corrected JS Script -->
+        <script src="cdn.jsdelivr.net"></script>
+    </body>
