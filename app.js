@@ -19,7 +19,7 @@ app.set(express.static(path.join(__dirname, "/public")));
 
 
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/airbnb_clone");
+  await mongoose.connect("mongodb://127.0.0.1:27017/wandernest_");
 }
 main()
   .then(() => console.log("Connection successful with MongoDB"))
